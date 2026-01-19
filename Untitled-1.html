@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Yash 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e0,#ffb3c6);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:#fff;
+width:370px;
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+z-index:2;
+}
+
+h1{color:#ff4d6d;}
+p{color:#555;}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:30px;
+margin:10px;
+font-size:15px;
+cursor:pointer;
+}
+
+.yes{background:#ff4d6d;color:#fff;}
+.no{background:#eee;}
+
+#gifts{display:none;}
+
+.gift{
+background:#ffe5ec;
+padding:15px;
+border-radius:15px;
+margin:12px 0;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Photo gallery */
+.photos{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:15px;
+}
+
+.photos img{
+width:100%;
+height:120px;
+object-fit:cover;
+border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+<h1>Hey Yash 💕</h1>
+<p>Will you be my Valentine?</p>
+
+<button class="yes" onclick="yes()">YES OF COURSE 😘</button>
+<button class="no" onmouseover="moveNo()">NO THANK YOU 🙄</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="gifts">
+<h1>Yayyy you said yes 😍</h1>
+<p>I made these just for you 💖</p>
+
+<div class="gift" onclick="letter()">💌 Love Letter</div>
+<div class="gift" onclick="song()">🎶 Our Song</div>
+<div class="gift" onclick="roses()">🌹 Rose Bouquet</div>
+
+<!-- PHOTO GALLERY -->
+<div class="photos">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+</div>
+
+<script>
+function yes(){
+document.getElementById("page1").style.display="none";
+document.getElementById("gifts").style.display="block";
+}
+
+function moveNo(){
+let x=Math.random()*200;
+let y=Math.random()*200;
+document.querySelector(".no").style.transform=`translate(${x}px,${y}px)`;
+}
+
+function letter(){
+alert("My dear Yash ❤️\n\nEvery day with you feels special. Your smile, your care, the way you make me laugh — I fall for you again and again. Forever yours 💕");
+}
+
+function song(){
+window.open("https://youtu.be/2Vv-BfVoq4g","_blank");
+}
+
+function roses(){
+alert("🌹 For the boy who makes my heart bloom 🌹\n\nYou're my favorite notification, my safe place, my forever Valentine 💖");
+}
+
+/* HEART GENERATOR */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},6000);
+},400);
+</script>
+
+</body>
+</html>
